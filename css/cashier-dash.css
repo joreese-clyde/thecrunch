@@ -1,0 +1,878 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background-color: #FEC627;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Background Pattern */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url('../assets/thecrunch.jpg');
+  background-repeat: repeat;
+  background-size: 40px;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+/* ============================
+   HEADER
+============================= */
+.cashier-header {
+  background: #800000;
+  padding: 18px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.cashier-header h1 {
+  color: #fff;
+  font-size: 22px;
+  margin: 0;
+}
+
+.header-info {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.header-info a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.15);
+  transition: 0.3s ease;
+}
+
+.header-info a:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.cashier-badge {
+  color: #FEC627;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 14px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+}
+
+/* ============================
+   CONTAINER
+============================= */
+.cashier-container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* ============================
+   MESSAGES
+============================= */
+.msg {
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.msg.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.msg.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* ============================
+   SECTION BOX
+============================= */
+.section-box {
+  background: rgba(255,255,255,0.97);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  margin-bottom: 30px;
+}
+
+.section-box h2 {
+  color: #800000;
+  margin: 0 0 20px;
+  font-size: 20px;
+}
+
+.empty-msg {
+  background: #ffffff;
+  color: #666;
+  font-size: 14px;
+  padding: 15px 20px;
+  border-radius: 8px;
+  text-align: center;
+  margin: 20px 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ============================
+   ORDER CARD
+============================= */
+.order-card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.order-head strong {
+  color: #800000;
+  font-size: 17px;
+}
+
+.customer-name {
+  display: block;
+  font-size: 13px;
+  color: #555;
+  margin-top: 2px;
+}
+
+.order-date {
+  color: #888;
+  font-size: 13px;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-left: 8px;
+}
+
+.status-pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-kitchen {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.status-completed {
+  background: #d4edda;
+  color: #155724;
+}
+
+/* ============================
+   ITEMS TABLE
+============================= */
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.items-table thead th {
+  background: #800000;
+  color: white;
+  padding: 12px;
+  font-size: 13px;
+  text-align: left;
+}
+
+.items-table tbody td {
+  padding: 12px;
+  font-size: 13px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+.items-table tbody tr:hover {
+  background: #fdf3f3;
+}
+
+/* Inline form in table */
+.inline-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qty-input {
+  width: 60px;
+  padding: 7px;
+  border-radius: 8px;
+  border: 1px solid #800000;
+  text-align: center;
+  font-size: 13px;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+.qty-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(128,0,0,0.2);
+}
+
+/* Small Buttons */
+.btn-sm {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+  color: white;
+}
+
+.btn-blue {
+  background: #007bff;
+}
+
+.btn-blue:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+
+.btn-red {
+  background: #dc3545;
+}
+
+.btn-red:hover {
+  background: #a71d2a;
+  transform: translateY(-2px);
+}
+
+/* ============================
+   ORDER TOTAL
+============================= */
+.order-total {
+  font-weight: 700;
+  font-size: 15px;
+  color: #800000;
+  padding: 10px 0;
+  border-top: 1px solid #eee;
+  margin-bottom: 14px;
+}
+
+/* ============================
+   KITCHEN FORM
+============================= */
+.kitchen-form {
+  background: #f9f9f9;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px dashed #800000;
+}
+
+.kitchen-fields {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.kitchen-fields .field {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+.kitchen-fields label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.kitchen-fields input[type="text"] {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #800000;
+  font-size: 14px;
+  font-family: 'Poppins', Arial, sans-serif;
+  transition: 0.2s ease;
+}
+
+.kitchen-fields input[type="text"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(128,0,0,0.2);
+}
+
+.btn-kitchen {
+  display: inline-block;
+  padding: 12px 28px;
+  margin-top: 12px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #28a745, #218838);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.btn-kitchen:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(40,167,69,0.35);
+  background: linear-gradient(135deg, #218838, #1e7e34);
+}
+
+/* ============================
+   KITCHEN ACTIONS ROW
+============================= */
+.kitchen-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kitchen-actions .left,
+.kitchen-actions .right {
+  display: flex;
+  gap: 10px;
+}
+
+/* make buttons consistent */
+.kitchen-actions button {
+  min-width: 140px;
+}
+
+/* ============================
+   PRINT RECEIPT BUTTON
+============================= */
+.btn-print {
+  padding: 12px 28px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #6c757d, #495057);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-print:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  background: linear-gradient(135deg, #495057, #343a40);
+}
+
+/* ============================
+   KITCHEN CARD (sent orders)
+============================= */
+.kitchen-card {
+  border-left: 4px solid #17a2b8;
+}
+
+.kitchen-card p {
+  font-size: 14px;
+  color: #333;
+  margin: 8px 0 12px;
+}
+
+.kitchen-card small {
+  color: #888;
+}
+
+/* ============================
+   DISCOUNT / SC-PWD SECTION
+============================= */
+.discount-section {
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+
+.customer-type-form .discount-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.customer-type-form .field {
+  display: flex;
+  flex-direction: column;
+}
+
+.customer-type-form label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.customer-type-form select,
+.customer-type-form input[type="text"] {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #c0a000;
+  font-size: 13px;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: #fff;
+}
+
+.customer-type-form select:focus,
+.customer-type-form input[type="text"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(192,160,0,0.2);
+}
+
+.eligible-badge {
+  display: inline-block;
+  background: #28a745;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+  margin-left: 6px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.row-eligible {
+  background: #e8f5e9 !important;
+}
+
+.btn-green {
+  background: #28a745;
+}
+
+.btn-green:hover {
+  background: #1e7e34;
+  transform: translateY(-2px);
+}
+
+.btn-gray {
+  background: #adb5bd;
+}
+
+.btn-gray:hover {
+  background: #868e96;
+  transform: translateY(-2px);
+}
+
+.discount-breakdown {
+  width: 100%;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 13px;
+  color: #555;
+}
+
+.breakdown-row.discount-highlight {
+  color: #28a745;
+  font-weight: 600;
+}
+
+.breakdown-row.final-total {
+  font-size: 16px;
+  font-weight: 700;
+  color: #800000;
+  border-top: 2px solid #800000;
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+.breakdown-row.id-row {
+  font-size: 12px;
+  color: #888;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* ============================
+   RESPONSIVE
+============================= */
+@media (max-width: 768px) {
+  .cashier-header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .header-info {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cashier-container {
+    padding: 0 10px;
+    margin: 15px auto;
+  }
+
+  .section-box {
+    padding: 20px;
+  }
+
+  .kitchen-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .inline-form {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .order-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .kitchen-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+/* ── Edit Order button bar ─────────────────────── */
+.edit-order-bar {
+    padding: 8px 0 4px 0;
+}
+
+/* ── Edit Order expandable panel ──────────────── */
+.edit-order-panel {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 10px 0 14px 0;
+}
+
+.edit-panel-title {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    color: #444;
+    font-weight: 600;
+}
+
+/* ── Search box ────────────────────────────────── */
+.menu-search-wrap   { margin-bottom: 12px; }
+.menu-search-input  {
+    width: 100%;
+    max-width: 320px;
+    padding: 7px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ── Menu grid ─────────────────────────────────── */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+    max-height: 340px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.menu-grid-item {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu-item-name  { font-size: 13px; font-weight: 600; color: #333; }
+.menu-item-price { font-size: 13px; color: #e65c00; font-weight: 500; }
+
+.menu-add-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.qty-mini { width: 52px !important; padding: 4px 6px; font-size: 13px; }
+
+/* ── Orange button ─────────────────────────────── */
+.btn-orange { background: #f97316; color: #fff; border: none; border-radius: 5px; padding: 5px 12px; cursor: pointer; font-size: 13px; font-family: 'Poppins', sans-serif; }
+.btn-orange:hover { background: #ea6c0a; }
+/* ============================
+   PAYMENT EDIT SECTION
+============================ */
+.payment-edit-form {
+    margin-bottom: 12px;
+}
+
+.payment-edit-form .kitchen-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.payment-edit-form .field {
+    display: flex;
+    flex-direction: column;
+}
+
+.payment-edit-form label {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+/* Match your theme */
+.payment-edit-form select,
+.payment-edit-form input {
+    height: 40px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #800000;
+    font-size: 13px;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+/* REMOVE scary red look */
+.payment-edit-form input {
+    border: 1px solid #800000;
+}
+
+.payment-edit-form input:focus,
+.payment-edit-form select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(128,0,0,0.2);
+}
+.payment-edit-form .btn-orange {
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+.edit-order-panel {
+    padding: 18px;
+}
+
+.payment-edit-form {
+    margin-bottom: 15px;
+}
+.kitchen-fields {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+.kitchen-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.kitchen-actions .left {
+    display: flex;
+    gap: 10px;
+}
+.btn-kitchen {
+    margin-top: 0; /* REMOVE extra spacing */
+}
+/* ============================
+   PAYMENT METHOD (CASH / GCASH)
+============================ */
+.payment-options {
+    display: flex;        /* makes them side-by-side */
+    gap: 12px;
+    align-items: center;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Optional: make it look like buttons */
+.payment-card {
+    padding: 8px 16px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Hide radio button */
+.payment-option input[type="radio"] {
+    display: none;
+}
+
+/* Highlight selected */
+.payment-option input[type="radio"]:checked + .payment-card {
+    border-color: #f97316;
+    background: #fff3e6;
+    font-weight: 600;
+}
+   .sauce-select {
+        padding: 5px 8px;
+        margin: 0 5px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 12px;
+        background-color: white;
+        cursor: pointer;
+    }
+    
+    .sauce-select:focus {
+        outline: none;
+        border-color: #ff6b35;
+    }
+    
+    .menu-add-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .sauce-badge {
+        display: inline-block;
+        background-color: #f0f0f0;
+        color: #666;
+        font-size: 10px;
+        padding: 2px 6px;
+        border-radius: 10px;
+        margin-left: 5px;
+        font-weight: normal;
+    }
+    
+    .sauce-info {
+        font-size: 11px;
+        color: #ff6b35;
+        margin-top: 2px;
+    }
+    
+    .item-with-sauce {
+        font-weight: 500;
+    }
+    
+    .no-sauce {
+        color: #999;
+        font-style: italic;
+    }
+.discount-breakdown {
+  display: block;
+  padding: 10px;
+  background: #fff;
+  color: #000;
+}
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+.order-type-options {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+/* ============================
+   ORDER TYPE (THEME MATCHED)
+============================ */
+.order-type-options {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+/* Hide default radio */
+.radio-option input[type="radio"] {
+    display: none;
+}
+
+/* Custom button look */
+.radio-option span {
+    padding: 8px 16px;
+    border: 2px solid #800000;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #800000;
+    background: #fff;
+    transition: 0.2s ease;
+}
+
+/* Hover effect */
+.radio-option span:hover {
+    background: #fff5f5;
+}
+
+/* Selected state */
+.radio-option input[type="radio"]:checked + span {
+    background: #800000;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(128,0,0,0.3);
+    transform: translateY(-1px);
+}
+/* Make label sit above the input */
+.discount-row .field {
+    display: flex;
+    flex-direction: column;
+}

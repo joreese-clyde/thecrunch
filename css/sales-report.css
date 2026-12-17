@@ -1,0 +1,258 @@
+/* ============================
+   GENERAL RESET
+============================ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background-color: #FEC627;
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url('../assets/thecrunch.jpg');
+  background-repeat: repeat;
+  background-size: 40px;
+  opacity: 0.08;
+  z-index: -1;
+}
+
+/* ============================
+   HEADER
+============================ */
+.manager-header {
+  background: #800000;
+  padding: 18px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.manager-header h1 {
+  color: #fff;
+  font-size: 22px;
+  margin: 0;
+}
+
+.header-links {
+  display: flex;
+  gap: 15px;
+}
+
+.header-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.15);
+  transition: 0.3s ease;
+}
+
+.header-links a:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* ============================
+   CONTAINER
+============================ */
+.manager-container {
+  max-width: 100%; /* 👈 change from 1100px to 100% */
+  margin: 30px auto;
+  padding: 0 20px;
+}
+/* ============================
+   SECTION BOX
+============================ */
+.section-box {
+  background: rgba(255,255,255,0.97);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  margin-bottom: 30px;
+}
+
+.section-box h2 {
+  color: #800000;
+  margin: 0 0 20px;
+  font-size: 20px;
+}
+
+/* ============================
+   FILTER / SEARCH
+============================ */
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filter label {
+  font-weight: 600;
+  color: #333;
+}
+
+.filter select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #800000;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.filter select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(128,0,0,0.2);
+}
+
+/* ============================
+   TABLE STYLING
+============================ */
+.sales-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.sales-table th,
+.sales-table td {
+  border: 1px solid #ddd;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.sales-table th {
+  background-color: #800000;
+  color: #fff;
+  font-weight: 600;
+}
+
+.sales-table tr:nth-child(even) {
+  background-color: rgba(0,0,0,0.03);
+}
+
+.sales-table tr:hover {
+  background-color: rgba(128,0,0,0.1);
+  transition: 0.2s ease;
+  cursor: default;
+}
+
+/* ============================
+   STATUS BADGES
+============================ */
+.status-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-pending { background: #fff3cd; color: #856404; }
+.status-completed { background: #d4edda; color: #155724; }
+.status-in_kitchen { background: #d1ecf1; color: #0c5460; }
+
+/* ============================
+   EMPTY MESSAGE
+============================ */
+.empty-msg {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  padding: 30px 0;
+}
+
+/* ============================
+   RESPONSIVE
+============================ */
+@media (max-width: 768px) {
+  .manager-header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .header-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .filter {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sales-table th,
+  .sales-table td {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+}
+
+.print-btn {
+    padding: 10px 20px;
+    background-color: #FEC627;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+.print-btn:hover { background-color: #e6b300; }
+
+/* Dropdown Styling */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: #fff;
+    min-width: 240px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+    z-index: 1;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.dropdown-content .dropdown-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.dropdown-content .dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+/* Assuming your Manager Name box CSS looks like this: */
+.manager-name-box {
+    background-color: #8B1A1A; /* dark red background */
+    color: #FEC627;            /* text color */
+    padding: 8px 16px;         /* top/bottom and left/right padding */
+    border-radius: 6px;        /* rounded corners */
+    font-weight: 600;          /* bold text */
+    margin-right: 15px;        /* spacing to the right */
+    display: inline-block;     
+    font-size: 14px;
+}

@@ -1,0 +1,203 @@
+/* RESET */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* BODY */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #FEC627;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* BACKGROUND PATTERN */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url('../assets/thecrunch.jpg');
+  background-repeat: repeat;
+  background-size: 40px;
+  opacity: 0.08;
+  z-index: -1;
+}
+
+/* NAVBAR (DASHBOARD MATCH) */
+.navbar {
+  background: #800000;
+  padding: 12px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+}
+
+.navbar-brand {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-brand img {
+  height: 45px;
+  border-radius: 6px;
+}
+
+.navbar-right {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-nav {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-menu {
+  background: #fff;
+  color: #800000;
+}
+
+.btn-menu:hover {
+  background: #800000;
+  color: #fff;
+}
+
+/* LOGIN SECTION */
+.login-section {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* LOGIN CARD — SAME AS DASHBOARD */
+.login-card {
+  background: #fffdf6;
+  border-radius: 18px;
+  padding: 40px 35px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 18px 35px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+/* LOGO */
+.login-logo {
+  width: 130px;
+  margin-bottom: 15px;
+}
+
+/* TITLE */
+.login-card h1 {
+  color: #800000;
+  margin-bottom: 25px;
+  font-size: 26px;
+}
+
+/* FORM */
+.formcontrol {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+input {
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid #800000;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(128,0,0,0.2);
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #800000, #a00000);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(128,0,0,0.35);
+}
+
+/* LINKS */
+p {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+a {
+  color: #800000;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 500px) {
+  .login-card {
+    padding: 30px 22px;
+  }
+}
+/* ==============================
+   ALERTS
+============================== */
+.alert {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid;
+}
+
+.alert-error {
+  background: #fee;
+  color: #c33;
+  border-color: #fcc;
+  box-shadow: 0 2px 8px rgba(204, 51, 51, 0.1);
+}
+
+.alert-success {
+  background: #efe;
+  color: #3c3;
+  border-color: #cfc;
+  box-shadow: 0 2px 8px rgba(51, 204, 51, 0.1);
+}

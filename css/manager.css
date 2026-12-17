@@ -1,0 +1,745 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background-color: #FEC627;
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url('../assets/thecrunch.jpg');
+  background-repeat: repeat;
+  background-size: 40px;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+/* ============================
+   HEADER
+============================= */
+.manager-header {
+  background: #800000;
+  padding: 18px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.manager-header h1 {
+  color: #fff;
+  font-size: 22px;
+  margin: 0;
+}
+
+.header-links {
+  display: flex;
+  gap: 15px;
+}
+.header-links span {
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 6px 14px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+}
+.header-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.15);
+  transition: 0.3s ease;
+}
+
+.header-links a:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* ============================
+   CONTAINER
+============================= */
+.manager-container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* ============================
+   STATS ROW - ALL CARDS WITH GRADIENT
+============================= */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  border-radius: 14px;
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+  color: white;
+  transition: 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* Default stat card (Orders & Revenue) */
+.stat-card:first-child,
+.stat-card:nth-child(2) {
+  background: linear-gradient(135deg, #800000, #a00000);
+}
+
+.stat-card.stat-pending {
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  color: #333;
+  border: 2px solid #dee2e6;
+}
+
+.stat-card.stat-cashier {
+  background: linear-gradient(135deg, #17a2b8, #138496);
+}
+
+.stat-card.stat-kitchen {
+  background: linear-gradient(135deg, #6f42c1, #5a32a3);
+}
+
+.stat-card.stat-done {
+  background: linear-gradient(135deg, #28a745, #218838);
+}
+
+.stat-card.stat-paid {
+  background: linear-gradient(135deg, #0056b3, #004085);
+}
+
+.stat-card.stat-canceled {
+  background: linear-gradient(135deg, #dc3545, #b02a37);
+}
+
+.stat-number {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.stat-card:first-child .stat-number,
+.stat-card:nth-child(2) .stat-number {
+  color: white;
+}
+
+.stat-card.stat-pending .stat-number {
+  color: #333;
+}
+
+.stat-card.stat-cashier .stat-number,
+.stat-card.stat-kitchen .stat-number,
+.stat-card.stat-done .stat-number,
+.stat-card.stat-paid .stat-number,
+.stat-card.stat-canceled .stat-number {
+  color: white;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-card:first-child .stat-label,
+.stat-card:nth-child(2) .stat-label {
+  color: rgba(255,255,255,0.9);
+}
+
+.stat-card.stat-pending .stat-label {
+  color: #333;
+}
+
+.stat-card.stat-cashier .stat-label,
+.stat-card.stat-kitchen .stat-label,
+.stat-card.stat-done .stat-label,
+.stat-card.stat-paid .stat-label,
+.stat-card.stat-canceled .stat-label {
+  color: rgba(255,255,255,0.9);
+}
+
+/* ============================
+   SECTION BOX
+============================= */
+.section-box {
+  background: rgba(255,255,255,0.97);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  margin-bottom: 30px;
+}
+
+.section-box h2 {
+  color: #800000;
+  margin: 0 0 20px;
+  font-size: 20px;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  padding: 30px 0;
+}
+
+/* ============================
+   SEARCH FORM
+============================= */
+.search-form {
+  margin-bottom: 0;
+}
+
+.search-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.search-fields .field {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-fields label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.search-fields input,
+.search-fields select {
+  padding: 11px;
+  border-radius: 10px;
+  border: 1px solid #800000;
+  font-size: 14px;
+  font-family: 'Poppins', Arial, sans-serif;
+  transition: 0.2s ease;
+}
+
+.search-fields input:focus,
+.search-fields select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(128,0,0,0.2);
+}
+
+.search-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-search {
+  padding: 11px 28px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #800000, #a00000);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-search:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(128,0,0,0.3);
+}
+
+.btn-reset {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 28px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6c757d, #495057);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.btn-reset:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* ============================
+   ORDER CARD
+============================= */
+.order-card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.order-id-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.order-id-block strong {
+  font-size: 17px;
+  color: #800000;
+}
+
+.order-datetime {
+  font-size: 13px;
+  color: #888;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-pending {
+  background: linear-gradient(135deg, #ffc107, #e0a800);
+  color: #856404;
+}
+
+.status-cashier {
+  background: linear-gradient(135deg, #17a2b8, #138496);
+  color: white;
+}
+
+.status-kitchen {
+  background: linear-gradient(135deg, #6f42c1, #5a32a3);
+  color: white;
+}
+
+.status-completed {
+  background: linear-gradient(135deg, #28a745, #218838);
+  color: white;
+}
+
+.status-paid {
+  background: linear-gradient(135deg, #0056b3, #004085);
+  color: white;
+}
+
+.status-canceled {
+  background: linear-gradient(135deg, #dc3545, #b02a37);
+  color: white;
+}
+
+.status-default {
+  background: linear-gradient(135deg, #6c757d, #495057);
+  color: white;
+}
+
+/* ============================
+   ORDER INFO GRID
+============================= */
+.order-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #999;
+}
+
+.info-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.total-val {
+  color: #800000;
+  font-size: 16px;
+}
+
+/* ============================
+   HISTORY ROWS (Cashier / Kitchen)
+============================= */
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.cashier-row {
+  background: linear-gradient(135deg, #e8f4fd, #d4e8f5);
+  border-left: 4px solid #007bff;
+}
+
+.kitchen-row {
+  background: linear-gradient(135deg, #e8fde8, #d4f0d4);
+  border-left: 4px solid #28a745;
+}
+
+.history-icon {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: white;
+}
+
+.cashier-row .history-icon {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+.kitchen-row .history-icon {
+  background: linear-gradient(135deg, #28a745, #1e7e34);
+}
+
+/* ============================
+   CONCERNS
+============================= */
+.concerns-box {
+  background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+  border: 1px solid #ffc107;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #856404;
+  margin-bottom: 12px;
+}
+
+/* ============================
+   ITEMS TABLE
+============================= */
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+}
+
+.items-table thead th {
+  background: linear-gradient(135deg, #f5f5f5, #e9ecef);
+  color: #333;
+  padding: 10px;
+  font-size: 12px;
+  text-align: left;
+  border-bottom: 2px solid #ddd;
+}
+
+.items-table tbody td {
+  padding: 10px;
+  font-size: 13px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.items-table tbody tr:hover {
+  background: linear-gradient(135deg, #f8f9fa, #f1f3f5);
+}
+
+/* ============================
+   PROOF BAR
+============================= */
+.proof-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+}
+
+.btn-print {
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #6c757d, #495057);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-print:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* ============================
+   Payment Badges
+============================ */
+.payment-paid {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #28a745, #218838);
+  color: #fff;
+}
+
+.payment-pending {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #ffc107, #e0a800);
+  color: #000;
+}
+
+/* ============================
+   Sauce Badge
+============================ */
+.sauce-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  margin-right: 3px;
+  margin-bottom: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ffcc00, #e6b800);
+  color: #000;
+}
+
+/* ============================
+   RESPONSIVE
+============================= */
+@media (max-width: 768px) {
+  .manager-header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .header-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stats-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .order-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .manager-container {
+    padding: 0 10px;
+    margin: 15px auto;
+  }
+
+  .section-box {
+    padding: 20px;
+  }
+
+  .order-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search-actions {
+    flex-direction: column;
+  }
+}
+/* ============================
+   STATUS FILTER BUTTONS
+============================= */
+.status-filter {
+    margin-bottom: 20px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.filter-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    background: #f0f0f0;
+    color: #666;
+    border: none;
+    cursor: pointer;
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* All Orders button (default) */
+.filter-btn:first-child {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    color: white;
+}
+
+.filter-btn:first-child:hover {
+    background: linear-gradient(135deg, #5a6268, #3e4247);
+}
+
+/* Pending button */
+.status-pending-btn {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    color: #856404;
+}
+
+.status-pending-btn.active,
+.status-pending-btn:hover {
+    background: linear-gradient(135deg, #e0a800, #ffc107);
+    color: #856404;
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+/* In Cashier button */
+.status-cashier-btn {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    color: white;
+}
+
+.status-cashier-btn.active,
+.status-cashier-btn:hover {
+    background: linear-gradient(135deg, #138496, #0f6674);
+    color: white;
+    box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+}
+
+/* In Kitchen button */
+.status-kitchen-btn {
+    background: linear-gradient(135deg, #6f42c1, #5a32a3);
+    color: white;
+}
+
+.status-kitchen-btn.active,
+.status-kitchen-btn:hover {
+    background: linear-gradient(135deg, #5a32a3, #4a2a8a);
+    color: white;
+    box-shadow: 0 4px 12px rgba(111, 66, 193, 0.3);
+}
+
+/* Completed button */
+.status-completed-btn {
+    background: linear-gradient(135deg, #28a745, #218838);
+    color: white;
+}
+
+.status-completed-btn.active,
+.status-completed-btn:hover {
+    background: linear-gradient(135deg, #218838, #1e7e34);
+    color: white;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+/* Paid button */
+.status-paid-btn {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    color: white;
+}
+
+.status-paid-btn.active,
+.status-paid-btn:hover {
+    background: linear-gradient(135deg, #004085, #003366);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 86, 179, 0.3);
+}
+
+/* Canceled button */
+.status-canceled-btn {
+    background: linear-gradient(135deg, #dc3545, #b02a37);
+    color: white;
+}
+
+.status-canceled-btn.active,
+.status-canceled-btn:hover {
+    background: linear-gradient(135deg, #b02a37, #8b1e2a);
+    color: white;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+/* Active state for all buttons */
+.filter-btn.active {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.filter-btn.active::after {
+    content: '✓';
+    margin-left: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .filter-buttons {
+        gap: 8px;
+    }
+    
+    .filter-btn {
+        padding: 6px 14px;
+        font-size: 12px;
+    }
+}

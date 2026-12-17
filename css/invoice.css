@@ -1,0 +1,300 @@
+/* ============================================================
+   invoice.css — The Crunch | Customer Invoice Styles (Redesigned)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,500&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --maroon:        #800000;
+  --maroon-mid:    #a00000;
+  --maroon-dark:   #5c0000;
+  --yellow:        #FEC627;
+  --yellow-soft:   #fff4cc;
+  --yellow-pale:   #fffae8;
+  --white:         #ffffff;
+  --off-white:     #fdfaf5;
+  --bg:            #f5efe6;
+  --border:        #f0dede;
+  --text:          #2a1a1a;
+  --text-mid:      #6b4f4f;
+  --text-light:    #a89090;
+  --green:         #1a7a40;
+  --green-bg:      #e6f9ee;
+  --blue:          #1a4fad;
+  --blue-bg:       #e8f0fc;
+  --shadow:        0 20px 60px rgba(128, 0, 0, 0.12), 0 4px 16px rgba(0,0,0,0.08);
+  --sauce-bg:      #fff0f0;
+  --sauce-border:  #ffcccc;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ============================================================
+   BODY / PAGE
+   ============================================================ */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 20px 60px;
+  color: var(--text);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(128,0,0,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(254,198,39,0.12) 0%, transparent 50%);
+}
+
+/* ============================================================
+   ACTION BAR
+   ============================================================ */
+.page-action-bar {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 12px;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--maroon);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 2px solid var(--maroon);
+  transition: all 0.25s ease;
+}
+.btn-back:hover {
+  background: var(--maroon);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(128,0,0,0.25);
+}
+
+/* ============================================================
+   INVOICE CARD
+   ============================================================ */
+.invoice-card {
+  width: 100%;
+  max-width: 780px;
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: fadeUp 0.45s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.inv-header {
+  background: linear-gradient(135deg, var(--maroon-dark), var(--maroon), var(--maroon-mid));
+  padding: 36px 44px 28px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  color: var(--white);
+}
+
+.inv-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* Header Meta Blocks */
+.inv-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.meta-block {
+    flex: 1 1 120px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 10px 14px;
+    text-align: center;
+}
+
+.meta-label {
+    display: block;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 10px;
+    opacity: 0.7;
+    margin-bottom: 4px;
+}
+
+.meta-value {
+    display: block;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--white);
+}
+.meta-cell {
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12px;
+}
+.meta-label { font-weight: 600; text-transform: uppercase; font-size: 9px; opacity: 0.8; }
+.meta-value { font-weight: 700; font-size: 13px; color: var(--white); }
+
+/* ============================================================
+   ITEMS TABLE
+   ============================================================ */
+.inv-body { padding: 30px 44px 34px; }
+
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.items-table thead tr {
+  background: var(--maroon);
+}
+.items-table thead th {
+  color: var(--white);
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+.items-table tbody td {
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--text);
+  vertical-align: top;
+}
+.items-table tbody td:not(:first-child) { text-align: right; color: #444; }
+
+.item-name { font-weight: 600; }
+.item-sauce {
+  font-size: 11px;
+  color: var(--maroon);
+  background: var(--sauce-bg);
+  border: 1px solid var(--sauce-border);
+  border-radius: 8px;
+  padding: 2px 6px;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+/* ============================================================
+   TOTALS
+   ============================================================ */
+.totals-wrap { display: flex; justify-content: flex-end; margin-top: 22px; }
+.totals-inner { width: 320px; }
+
+.totals-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--text-mid);
+}
+.totals-row .lbl { font-weight: 500; }
+.totals-row .val { font-weight: 600; color: var(--text); }
+.totals-row.discount .val { color: var(--green); }
+
+.totals-final {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--maroon);
+  color: var(--white);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-top: 14px;
+}
+.totals-final .lbl { font-weight: 600; font-size: 12px; }
+.totals-final .amt { font-weight: 800; font-size: 22px; color: var(--yellow); }
+
+/* ============================================================
+   PAYMENT NOTE
+   ============================================================ */
+.payment-note {
+  margin: 30px 44px;
+  background: var(--yellow-pale);
+  border-left: 4px solid var(--yellow);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 12.5px;
+  color: var(--text-mid);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.inv-footer {
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+  padding: 22px 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.footer-thanks { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--maroon); }
+.footer-sub { font-size: 11px; color: var(--text-light); margin-top: 3px; }
+.footer-info { font-size: 11px; color: var(--text-light); text-align: right; line-height: 1.7; }
+.footer-info strong { color: var(--text-mid); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 720px) {
+  .invoice-card { padding: 0; }
+  .inv-header, .inv-body, .payment-note, .inv-footer { padding-left: 20px; padding-right: 20px; }
+  .items-table { min-width: 400px; }
+  .totals-inner { width: 100%; }
+  .totals-final .amt { font-size: 20px; }
+  .inv-footer { flex-direction: column; text-align: center; }
+  .footer-info { text-align: center; }
+  .page-action-bar { flex-direction: column; gap: 10px; }
+}
+.totals-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.totals-table td {
+    padding: 4px 8px;
+    font-size: 14px;
+}
+
+.totals-table .lbl {
+    text-align: left;
+}
+
+.totals-table .val,
+.totals-table .amt {
+    text-align: right;
+    min-width: 100px; /* optional: keeps amounts aligned */
+    font-weight: 500;
+}
+
+.totals-table .totals-final .amt {
+    font-size: 16px;
+    font-weight: 700;
+}
